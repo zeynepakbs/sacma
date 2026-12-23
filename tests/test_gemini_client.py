@@ -12,7 +12,7 @@ def test_gemini_client_initialization(mock_client):
         client = GeminiClient()
 
     mock_client.assert_called_once_with(api_key="test-api-key")
-    assert client.model_name == "gemini-2.5-flash"
+    assert client.model_name == "gemini-3.5-flash-lite"
 
 
 @patch("ai.gemini_client.genai.Client")

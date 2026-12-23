@@ -11,12 +11,23 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
 # --------------------------------------------------
 # ENVIRONMENT
 # --------------------------------------------------
 
 ENV_FILE = BASE_DIR / ".env"
 load_dotenv(ENV_FILE)
+
+
+# --------------------------------------------------
+# AI PROVIDERS
+# --------------------------------------------------
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+TTS_API_KEY = os.getenv("TTS_API_KEY", "")
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
+
 
 # --------------------------------------------------
 # APPLICATION
@@ -25,6 +36,7 @@ load_dotenv(ENV_FILE)
 APP_NAME = "ChronosAI"
 APP_VERSION = "1.0.0"
 APP_AUTHOR = "ChronosAI"
+
 
 # --------------------------------------------------
 # DATABASE
@@ -35,6 +47,7 @@ DATABASE_DIR = STORAGE_DIR
 DATABASE_PATH = DATABASE_DIR / "chronosai.db"
 DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
 
+
 # --------------------------------------------------
 # PROJECT STORAGE
 # --------------------------------------------------
@@ -42,12 +55,6 @@ DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
 PROJECTS_DIR = STORAGE_DIR / "projects"
 LOGS_DIR = STORAGE_DIR / "logs"
 
-# --------------------------------------------------
-# AI PROVIDERS
-# --------------------------------------------------
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-TTS_API_KEY = os.getenv("TTS_API_KEY", "")
 
 # --------------------------------------------------
 # LANGUAGE SETTINGS
@@ -60,6 +67,7 @@ SUPPORTED_LANGUAGES = {
     "en": "English",
 }
 
+
 # --------------------------------------------------
 # CONTENT SETTINGS
 # --------------------------------------------------
@@ -68,6 +76,7 @@ SUPPORTED_SCRIPT_LENGTHS = {
     "short": "Short Form",
     "long": "Long Form",
 }
+
 
 # --------------------------------------------------
 # DIRECTORY INITIALIZATION
